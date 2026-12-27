@@ -93,6 +93,50 @@ class ValidateTemplateTest(unittest.TestCase):
         t["triggers"] = ["/^https:\\/\\/ornek\\.com\\/(/"]
         self.assertIn("regex", " ".join(validate_template(t)))
 
+    def test_gecerli_medya_sablonu_hata_vermez(self):
+        t = {
+            "schemaVersion": "0.1.0",
+            "name": "Medya — Deneme",
+            "behavior": "create",
+            "path": "02-Areas/Kisisel/Medya/Izleme",
+            "noteNameFormat": "{{title|safe_name:linux|slice:0,100}}",
+            "noteContentFormat": "# {{title}}\n\n## Notlarım\n",
+            "triggers": [],
+            "properties": [
+                {"name": "type", "value": "referans", "type": "text"},
+                {"name": "date", "value": '{{date|date:"YYYY-MM-DD"}}', "type": "date"},
+                {"name": "tags", "value": "referans, alan/kisisel, kisisel/medya, medya/film", "type": "multitext"},
+                {"name": "medya_turu", "value": "film", "type": "text"},
+                {"name": "durum", "value": "izlenecek", "type": "text"},
+                {"name": "baslik", "value": "{{title}}", "type": "text"},
+                {"name": "url", "value": "{{url}}", "type": "text"},
+                {"name": "kaynak", "value": "imdb", "type": "text"},
+            ],
+        }
+        self.assertEqual(validate_template(t), [])
+
+    def test_medya_notlarim_yoksa_yakalanir(self):
+        t = {
+            "schemaVersion": "0.1.0",
+            "name": "Medya — Deneme",
+            "behavior": "create",
+            "path": "02-Areas/Kisisel/Medya/Kitaplar",
+            "noteNameFormat": "{{title|safe_name:linux|slice:0,100}}",
+            "noteContentFormat": "# {{title}}\n\n## Notlar\n",
+            "triggers": [],
+            "properties": [
+                {"name": "type", "value": "referans", "type": "text"},
+                {"name": "date", "value": '{{date|date:"YYYY-MM-DD"}}', "type": "date"},
+                {"name": "tags", "value": "referans, alan/kisisel, kisisel/medya, medya/kitap", "type": "multitext"},
+                {"name": "medya_turu", "value": "kitap", "type": "text"},
+                {"name": "durum", "value": "okunacak", "type": "text"},
+                {"name": "baslik", "value": "{{title}}", "type": "text"},
+                {"name": "url", "value": "{{url}}", "type": "text"},
+                {"name": "kaynak", "value": "goodreads", "type": "text"},
+            ],
+        }
+        self.assertIn("## Notlarım", " ".join(validate_template(t)))
+
 
 if __name__ == "__main__":
     unittest.main()

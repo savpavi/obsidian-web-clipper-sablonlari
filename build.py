@@ -84,7 +84,14 @@ def build_settings(sablon_dizini=SABLON_DIZINI):
         tmpl["id"] = tid
         for i, prop in enumerate(tmpl.get("properties", [])):
             prop["id"] = f"{tid}p{i}"
-            gorulen_props.setdefault(prop["name"], prop.get("type", "text"))
+            prop_tur = prop.get("type", "text")
+            mevcut_tur = gorulen_props.get(prop["name"])
+            if mevcut_tur is not None and mevcut_tur != prop_tur:
+                raise ValueError(
+                    f"{yol.name}: '{prop['name']}' alanı tip çakışması "
+                    f"('{mevcut_tur}' vs '{prop_tur}')"
+                )
+            gorulen_props[prop["name"]] = prop_tur
 
         ayarlar[f"template_{tid}"] = tmpl
         ayarlar["template_list"].append(tid)

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Medya — Oyun",
+  "behavior": "create",
+  "path": "02-Areas/Kisisel/Medya/Oyunlar",
+  "context": "",
+  "triggers": [
+    "/^https:\\/\\/store\\.steampowered\\.com\\/app\\/\\d+/",
+    "/^https:\\/\\/store\\.epicgames\\.com\\/(?:[^/]+\\/)?p\\//",
+    "schema:@VideoGame"
+  ],
+  "noteNameFormat": "{% set baslik = selector:#appHubAppName|first|trim %}{% if not baslik %}{% set baslik = schema:@VideoGame:name %}{% endif %}{% if not baslik %}{% set baslik = title|replace:\"/^Save \\\\d+% on /\":\"\"|split:\" on Steam\"|first|split:\" \\\\| \"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{% set baslik = baslik|replace:\"™\":\"\"|replace:\"®\":\"\"|trim %}{% set hamYil = \"\" %}{% set steamTarih = selector:.release_date .date|first %}{% if steamTarih %}{% set sYil = steamTarih|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if sYil != steamTarih %}{% set hamYil = sYil %}{% endif %}{% endif %}{% if not hamYil %}{% set hamYil = schema:@VideoGame:datePublished|slice:0,4 %}{% endif %}{% set temizAd = baslik|replace:\":\":\" - \"|safe_name:linux|slice:0,100 %}{% if hamYil %}{{temizAd}} ({{hamYil}}){% else %}{{temizAd}}{% endif %}",
+  "noteContentFormat": "{% set baslik = selector:#appHubAppName|first|trim %}{% if not baslik %}{% set baslik = schema:@VideoGame:name %}{% endif %}{% if not baslik %}{% set baslik = title|replace:\"/^Save \\\\d+% on /\":\"\"|split:\" on Steam\"|first|split:\" \\\\| \"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{% set baslik = baslik|replace:\"™\":\"\"|replace:\"®\":\"\"|trim %}{% set hamYil = \"\" %}{% set steamTarih = selector:.release_date .date|first %}{% if steamTarih %}{% set sYil = steamTarih|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if sYil != steamTarih %}{% set hamYil = sYil %}{% endif %}{% endif %}{% if not hamYil %}{% set hamYil = schema:@VideoGame:datePublished|slice:0,4 %}{% endif %}{% set platformAd = \"PC\" %}{% if url contains \"steampowered.com\" %}{% set platformAd = \"Steam\" %}{% elseif url contains \"epicgames.com\" %}{% set platformAd = \"Epic\" %}{% endif %}{% set turlerStr = selector:a.app_tag|slice:0,5|join:\", \" %}{% if not turlerStr %}{% set turlerStr = schema:@VideoGame:genre|join:\", \" %}{% endif %}{% set gelistiriciStr = selector:#developers_list a|join:\", \" %}{% if not gelistiriciStr %}{% set gelistiriciStr = schema:@VideoGame:author.name %}{% endif %}{% set steamId = \"\" %}{% if url contains \"steampowered.com/app/\" %}{% set steamId = url|split:\"/app/\"|last|split:\"/\"|first|split:\"?\"|first|split:\"#\"|first %}{% endif %}{% set aciklama = selector:.game_description_snippet|first|trim %}{% if not aciklama %}{% set aciklama = schema:@VideoGame:description %}{% endif %}{% if not aciklama %}{% set aciklama = description %}{% endif %}# {% if hamYil %}{{baslik}} ({{hamYil}}){% else %}{{baslik}}{% endif %}\n\n- **Platform:** {{platformAd}} (İstek Listesi)\n{% if turlerStr %}- **Tür:** {{turlerStr}}\n{% endif %}{% if gelistiriciStr %}- **Geliştirici:** {{gelistiriciStr}}\n{% endif %}- **İstek Listesine Eklenme:** {{date|date:\"YYYY-MM-DD\"}} · **Bağlantı:** {% if steamId %}[Steam #{{steamId}}](https://store.steampowered.com/app/{{steamId}}/){% else %}[Mağaza]({{url|split:\"?\"|first}}){% endif %}\n{% if aciklama %}\n> {{aciklama|slice:0,600|trim}}\n{% endif %}\n## Notlarım\n<!-- Kendi notlarını buraya yazabilirsin; yeniden içe aktarımda bu bölüm korunur. -->\n",
+  "properties": [
+    {"name": "type", "value": "referans", "type": "text"},
+    {"name": "date", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date"},
+    {"name": "tags", "value": "referans, alan/kisisel, kisisel/medya, medya/oyun", "type": "multitext"},
+    {"name": "medya_turu", "value": "oyun", "type": "text"},
+    {"name": "durum", "value": "istek", "type": "text"},
+    {"name": "baslik", "value": "{% set baslik = selector:#appHubAppName|first|trim %}{% if not baslik %}{% set baslik = schema:@VideoGame:name %}{% endif %}{% if not baslik %}{% set baslik = title|replace:\"/^Save \\\\d+% on /\":\"\"|split:\" on Steam\"|first|split:\" \\\\| \"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{{baslik|replace:\"™\":\"\"|replace:\"®\":\"\"|trim}}", "type": "text"},
+    {"name": "yil", "value": "{% set hamYil = \"\" %}{% set steamTarih = selector:.release_date .date|first %}{% if steamTarih %}{% set sYil = steamTarih|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if sYil != steamTarih %}{% set hamYil = sYil %}{% endif %}{% endif %}{% if not hamYil %}{% set hamYil = schema:@VideoGame:datePublished|slice:0,4 %}{% endif %}{{hamYil}}", "type": "number"},
+    {"name": "platform", "value": "{% if url contains \"steampowered.com\" %}steam{% elseif url contains \"epicgames.com\" %}epic{% else %}pc{% endif %}", "type": "multitext"},
+    {"name": "turler", "value": "{% set turlerStr = selector:a.app_tag|slice:0,5|join:\", \" %}{% if turlerStr %}{{turlerStr}}{% elseif schema:@VideoGame:genre %}{{schema:@VideoGame:genre}}{% endif %}", "type": "multitext"},
+    {"name": "gelistirici", "value": "{% set gelistiriciStr = selector:#developers_list a|join:\", \" %}{% if gelistiriciStr %}{{gelistiriciStr}}{% elseif schema:@VideoGame:author.name %}{{schema:@VideoGame:author.name}}{% endif %}", "type": "multitext"},
+    {"name": "eklenme_tarihi", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date"},
+    {"name": "steam_id", "value": "{% if url contains \"steampowered.com/app/\" %}{{url|split:\"/app/\"|last|split:\"/\"|first|split:\"?\"|first|split:\"#\"|first}}{% endif %}", "type": "text"},
+    {"name": "url", "value": "{% if url contains \"steampowered.com/app/\" %}https://store.steampowered.com/app/{{url|split:\"/app/\"|last|split:\"/\"|first|split:\"?\"|first|split:\"#\"|first}}/{% else %}{{url|split:\"?\"|first}}{% endif %}", "type": "text"},
+    {"name": "kaynak", "value": "{% if url contains \"steampowered.com\" %}steam-wishlist{% elseif url contains \"epicgames.com\" %}epic{% else %}oyun{% endif %}", "type": "text"},
+    {"name": "liste", "value": "wishlist", "type": "multitext"}
+  ]
+}

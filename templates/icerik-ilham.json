@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Alıntı / İçerik Fikri",
+  "behavior": "create",
+  "path": "00 Inbox",
+  "context": "",
+  "triggers": [],
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} -- Ilham -- {% set clipValue = title %}{% if not clipValue %}{% set clipValue = \"Başlıksız\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,60}}",
+  "noteContentFormat": "{% if selection %}{{selection|blockquote}}{% elseif description %}> {{description|trim}}{% else %}Sayfada alıntılanacak metni seçip yeniden klipleyin.{% endif %}\n\nKaynak: {{url}}\n\n## İçerik Açısı\n\n- **Hook / ana fikir:**\n- **Format (Blog / Shorts / X):**\n- **İlgili seri:**\n\n## Notlar\n\n",
+  "properties": [
+    {"name": "type", "value": "referans", "type": "text"},
+    {"name": "date", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date"},
+    {"name": "created", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date"},
+    {"name": "tags", "value": "kaynak, alan/blog, blog/feed", "type": "multitext"},
+    {"name": "source", "value": "{{url}}", "type": "text"},
+    {"name": "source_type", "value": "icerik-ilham", "type": "text"},
+    {"name": "title", "value": "{% set clipValue = title %}{% if not clipValue %}{% set clipValue = \"Başlıksız\" %}{% endif %}{{clipValue}}", "type": "text"},
+    {"name": "author", "value": "{{author}}", "type": "multitext"},
+    {"name": "site", "value": "{{site}}", "type": "text"}
+  ]
+}

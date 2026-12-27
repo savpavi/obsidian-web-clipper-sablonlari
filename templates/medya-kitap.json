@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Medya — Kitap",
+  "behavior": "create",
+  "path": "02-Areas/Kisisel/Medya/Kitaplar",
+  "context": "",
+  "triggers": [
+    "/^https:\\/\\/(www\\.)?goodreads\\.com\\/book\\/show\\/\\d+/",
+    "/^https:\\/\\/app\\.thestorygraph\\.com\\/books\\//",
+    "/^https:\\/\\/(www\\.)?1000kitap\\.com\\/kitap(lar)?\\//",
+    "schema:@Book"
+  ],
+  "noteNameFormat": "{% set baslik = schema:@Book:name %}{% if not baslik %}{% set baslik = selector:[data-testid=\"bookTitle\"]|first|trim %}{% endif %}{% if not baslik %}{% set baslik = title|split:\" by \"|first|split:\" \\\\| \"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{% set hamYil = schema:@Book:datePublished|slice:0,4 %}{% if not hamYil %}{% set pubInfo = selector:[data-testid=\"publicationInfo\"]|first %}{% if pubInfo %}{% set pYil = pubInfo|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if pYil != pubInfo %}{% set hamYil = pYil %}{% endif %}{% endif %}{% endif %}{% set temizAd = baslik|replace:\":\":\" - \"|safe_name:linux|slice:0,100 %}{% if hamYil %}{{temizAd}} ({{hamYil}}){% else %}{{temizAd}}{% endif %}",
+  "noteContentFormat": "{% set baslik = schema:@Book:name %}{% if not baslik %}{% set baslik = selector:[data-testid=\"bookTitle\"]|first|trim %}{% endif %}{% if not baslik %}{% set baslik = title|split:\" by \"|first|split:\" \\\\| \"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{% set hamYil = schema:@Book:datePublished|slice:0,4 %}{% if not hamYil %}{% set pubInfo = selector:[data-testid=\"publicationInfo\"]|first %}{% if pubInfo %}{% set pYil = pubInfo|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if pYil != pubInfo %}{% set hamYil = pYil %}{% endif %}{% endif %}{% endif %}{% set yazarStr = schema:@Book:author[0].name %}{% if not yazarStr %}{% set yazarStr = schema:@Book:author.name %}{% endif %}{% if not yazarStr %}{% set yazarStr = author %}{% endif %}{% set grId = \"\" %}{% if url contains \"goodreads.com/book/show/\" %}{% set grId = url|split:\"/book/show/\"|last|split:\"-\"|first|split:\".\"|first|split:\"?\"|first|split:\"#\"|first %}{% endif %}{% set aciklama = selector:[data-testid=\"description\"]|first|trim %}{% if not aciklama %}{% set aciklama = schema:@Book:description %}{% endif %}{% if not aciklama %}{% set aciklama = description %}{% endif %}# {% if hamYil %}{{baslik}} ({{hamYil}}){% else %}{{baslik}}{% endif %}\n\n{% if yazarStr %}- **Yazar:** {{yazarStr}}\n{% endif %}- {% if schema:@Book:numberOfPages %}**Sayfa:** {{schema:@Book:numberOfPages}} · {% endif %}{% if schema:@Book:publisher.name %}**Yayınevi:** {{schema:@Book:publisher.name}} · {% endif %}**Bağlantı:** {% if grId %}[Goodreads #{{grId}}](https://www.goodreads.com/book/show/{{grId}}){% else %}[Sayfa]({{url|split:\"?\"|first}}){% endif %}\n{% if aciklama %}\n> {{aciklama|slice:0,600|trim}}\n{% endif %}\n## Notlarım\n<!-- Kendi notlarını buraya yazabilirsin; yeniden içe aktarımda bu bölüm korunur. -->\n",
+  "properties": [
+    {"name": "type", "value": "referans", "type": "text"},
+    {"name": "date", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date"},
+    {"name": "tags", "value": "referans, alan/kisisel, kisisel/medya, medya/kitap", "type": "multitext"},
+    {"name": "medya_turu", "value": "kitap", "type": "text"},
+    {"name": "durum", "value": "okunacak", "type": "text"},
+    {"name": "baslik", "value": "{% set baslik = schema:@Book:name %}{% if not baslik %}{% set baslik = selector:[data-testid=\"bookTitle\"]|first|trim %}{% endif %}{% if not baslik %}{% set baslik = title|split:\" by \"|first|split:\" \\\\| \"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{{baslik}}", "type": "text"},
+    {"name": "yazar", "value": "{% set yazarStr = schema:@Book:author[0].name %}{% if not yazarStr %}{% set yazarStr = schema:@Book:author.name %}{% endif %}{% if not yazarStr %}{% set yazarStr = author %}{% endif %}{{yazarStr}}", "type": "text"},
+    {"name": "yil", "value": "{% set hamYil = schema:@Book:datePublished|slice:0,4 %}{% if not hamYil %}{% set pubInfo = selector:[data-testid=\"publicationInfo\"]|first %}{% if pubInfo %}{% set pYil = pubInfo|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if pYil != pubInfo %}{% set hamYil = pYil %}{% endif %}{% endif %}{% endif %}{{hamYil}}", "type": "number"},
+    {"name": "sayfa", "value": "{{schema:@Book:numberOfPages}}", "type": "number"},
+    {"name": "yayinevi", "value": "{% if schema:@Book:publisher.name %}{{schema:@Book:publisher.name}}{% elseif schema:@Book:publisher %}{{schema:@Book:publisher}}{% endif %}", "type": "text"},
+    {"name": "isbn13", "value": "{{schema:@Book:isbn}}", "type": "text"},
+    {"name": "eklenme_tarihi", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date"},
+    {"name": "goodreads_id", "value": "{% if url contains \"goodreads.com/book/show/\" %}{{url|split:\"/book/show/\"|last|split:\"-\"|first|split:\".\"|first|split:\"?\"|first|split:\"#\"|first}}{% endif %}", "type": "text"},
+    {"name": "url", "value": "{% if url contains \"goodreads.com/book/show/\" %}https://www.goodreads.com/book/show/{{url|split:\"/book/show/\"|last|split:\"-\"|first|split:\".\"|first|split:\"?\"|first|split:\"#\"|first}}{% else %}{{url|split:\"?\"|first}}{% endif %}", "type": "text"},
+    {"name": "kaynak", "value": "{% if url contains \"goodreads.com\" %}goodreads{% elseif url contains \"thestorygraph.com\" %}storygraph{% elseif url contains \"1000kitap.com\" %}1000kitap{% else %}web{% endif %}", "type": "text"},
+    {"name": "liste", "value": "to-read", "type": "multitext"}
+  ]
+}

@@ -10,7 +10,7 @@
     "schema:@BlogPosting"
   ],
   "noteNameFormat": "{% set clipValue = published %}{% if not clipValue %}{% set clipValue = date %}{% endif %}{{clipValue|date:\"YYYY-MM-DD\"}} -- Makale -- {% set clipValue = title %}{% if not clipValue %}{% set clipValue = \"Başlıksız\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,60}}",
-  "noteContentFormat": "{{content}}\n\n---\n\n## Notlar\n\n",
+  "noteContentFormat": "{% if selection %}{{selection}}{% else %}{{content}}{% endif %}\n\n---\n\n## Notlar\n\n",
   "properties": [
     {
       "name": "type",

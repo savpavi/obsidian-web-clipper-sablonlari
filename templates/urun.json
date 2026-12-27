@@ -8,7 +8,7 @@
     "schema:@Product"
   ],
   "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} -- Urun -- {% set clipValue = schema:@Product:name %}{% if not clipValue %}{% set clipValue = title %}{% endif %}{% if not clipValue %}{% set clipValue = \"Başlıksız\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,60}}",
-  "noteContentFormat": "{% if schema:@Product:image.contentUrl %}{{schema:@Product:image.contentUrl|first|image:\"ürün\"}}\n\n{% elseif image %}{{image|image:\"ürün\"}}\n\n{% endif %}## Detaylar\n\n{% if schema:@Product:offers.price %}**Fiyat:** {{schema:@Product:offers.price}}\n\n{% endif %}{% if schema:@Product:offers.priceCurrency %}**Para birimi:** {{schema:@Product:offers.priceCurrency}}\n\n{% endif %}{% if site %}**Mağaza:** {{site}}\n\n{% endif %}{% if schema:@Product:brand.name %}**Marka:** {{schema:@Product:brand.name}}\n\n{% endif %}{% if schema:@Product:offers.availability %}**Durum:** {{schema:@Product:offers.availability}}\n\n{% endif %}{% if schema:@Product:aggregateRating.ratingValue %}**Puan:** {{schema:@Product:aggregateRating.ratingValue}}\n\n{% endif %}{% if schema:@Product:description %}## Açıklama\n\n{{schema:@Product:description|markdown|trim}}\n\n{% endif %}---\n\n## Notlar\n\n",
+  "noteContentFormat": "{% set urunGorsel = schema:@Product:image.contentUrl|first %}{% if not urunGorsel %}{% set urunGorsel = image %}{% endif %}{% if urunGorsel %}{{urunGorsel|image:\"ürün\"}}\n\n{% endif %}## Detaylar\n\n{% set urunFiyat = schema:@Product:offers.price %}{% if not urunFiyat %}{% set urunFiyat = schema:@Product:offers.lowPrice %}{% endif %}{% if not urunFiyat %}{% set urunFiyat = schema:@Product:offers[0].price %}{% endif %}{% set urunKur = schema:@Product:offers.priceCurrency %}{% if not urunKur %}{% set urunKur = schema:@Product:offers[0].priceCurrency %}{% endif %}{% set urunDurum = schema:@Product:offers.availability %}{% if not urunDurum %}{% set urunDurum = schema:@Product:offers[0].availability %}{% endif %}{% if urunFiyat %}**Fiyat:** {{urunFiyat}}\n\n{% endif %}{% if urunKur %}**Para birimi:** {{urunKur}}\n\n{% endif %}{% if site %}**Mağaza:** {{site}}\n\n{% endif %}{% if schema:@Product:brand.name %}**Marka:** {{schema:@Product:brand.name}}\n\n{% endif %}{% if urunDurum %}**Durum:** {{urunDurum|replace:\"https://schema.org/\":\"\"|replace:\"http://schema.org/\":\"\"}}\n\n{% endif %}{% if schema:@Product:aggregateRating.ratingValue %}**Puan:** {{schema:@Product:aggregateRating.ratingValue}}\n\n{% endif %}{% if schema:@Product:description %}## Açıklama\n\n{{schema:@Product:description|markdown|trim}}\n\n{% endif %}---\n\n## Notlar\n\n",
   "properties": [
     {"name": "type", "value": "referans", "type": "text"},
     {"name": "date", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date"},
@@ -17,12 +17,12 @@
     {"name": "source", "value": "{{url}}", "type": "text"},
     {"name": "source_type", "value": "urun", "type": "text"},
     {"name": "title", "value": "{% set clipValue = schema:@Product:name %}{% if not clipValue %}{% set clipValue = title %}{% endif %}{% if not clipValue %}{% set clipValue = \"Başlıksız\" %}{% endif %}{{clipValue}}", "type": "text"},
-    {"name": "price", "value": "{{schema:@Product:offers.price}}", "type": "text"},
-    {"name": "currency", "value": "{{schema:@Product:offers.priceCurrency}}", "type": "text"},
+    {"name": "price", "value": "{% set urunFiyat = schema:@Product:offers.price %}{% if not urunFiyat %}{% set urunFiyat = schema:@Product:offers.lowPrice %}{% endif %}{% if not urunFiyat %}{% set urunFiyat = schema:@Product:offers[0].price %}{% endif %}{{urunFiyat}}", "type": "text"},
+    {"name": "currency", "value": "{% set urunKur = schema:@Product:offers.priceCurrency %}{% if not urunKur %}{% set urunKur = schema:@Product:offers[0].priceCurrency %}{% endif %}{{urunKur}}", "type": "text"},
     {"name": "store", "value": "{{site}}", "type": "text"},
     {"name": "brand", "value": "{{schema:@Product:brand.name}}", "type": "text"},
     {"name": "rating", "value": "{{schema:@Product:aggregateRating.ratingValue}}", "type": "text"},
-    {"name": "availability", "value": "{{schema:@Product:offers.availability|replace:\"https://schema.org/\":\"\"}}", "type": "text"},
-    {"name": "image", "value": "{{schema:@Product:image.contentUrl|first}}", "type": "text"}
+    {"name": "availability", "value": "{% set urunDurum = schema:@Product:offers.availability %}{% if not urunDurum %}{% set urunDurum = schema:@Product:offers[0].availability %}{% endif %}{{urunDurum|replace:\"https://schema.org/\":\"\"|replace:\"http://schema.org/\":\"\"}}", "type": "text"},
+    {"name": "image", "value": "{% set urunGorsel = schema:@Product:image.contentUrl|first %}{% if not urunGorsel %}{% set urunGorsel = image %}{% endif %}{{urunGorsel}}", "type": "text"}
   ]
 }

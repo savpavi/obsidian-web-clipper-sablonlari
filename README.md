@@ -1,9 +1,11 @@
 # Obsidian Web Clipper Şablon Seti
 
-> **English:** A set of 13 [Obsidian Web Clipper](https://obsidian.md/clipper) templates (YouTube, GitHub, X, Reddit, Instagram, LinkedIn, articles, products, job postings, technical docs, Ekşi Sözlük) with a Python build/validation step and tests. `build.py` compiles `templates/*.json` into one importable settings file; the integration test runs the templates through the official clipper engine. Notes, file names and docs are in Turkish.
+> **English:** A set of 17 [Obsidian Web Clipper](https://obsidian.md/clipper) templates (YouTube, GitHub, X, Reddit, Instagram, LinkedIn, articles, products, job postings, technical docs, Ekşi Sözlük, IMDb/Books/Games media catalog, quote/content ideas) with a Python build/validation step and tests. `build.py` compiles `templates/*.json` into one importable settings file; the integration test runs the templates through the official clipper engine. Notes, file names and docs are in Turkish.
 
-13 şablonluk bir set. Tüm şablonlar Obsidian vault'unun `00 Inbox` klasörüne
-not düşer; dosya adları `YYYY-MM-DD -- Kaynak -- Başlık` desenini izler.
+17 şablonluk bir set. Standart şablonlar (14 adet) Obsidian vault'unun `00 Inbox` klasörüne
+`YYYY-MM-DD -- Kaynak -- Başlık` deseniyle not düşer; Medya şablonları (IMDb, Kitap, Oyun)
+doğrudan `02-Areas/Kisisel/Medya/{Izleme,Kitaplar,Oyunlar}` altına `Başlık (Yıl)` adıyla
+yazılır ve `Medya.base` panosunda anında görünür.
 
 Her kaynak (YouTube, GitHub, X, Reddit, Instagram, LinkedIn, Ürün, Makale,
 Ekşi Entry, Ekşi Klip, İş İlanı, Teknik Dokümantasyon) için ayrı, dar bir şablon var; artı hiçbiri eşleşmezse
@@ -54,14 +56,20 @@ başta olduğu "Eşleşme mekaniği" bölümünde açıklanıyor.
 | 7 | Reddit Post | regex: `reddit.com/r/<sub>/comments/...` | `2026-08-05 -- Reddit -- Gonderi Basligi` |
 | 8 | Instagram Post | regex: `instagram.com/(p\|reel)/...` | `2026-08-05 -- Instagram -- Kullanici Adi` |
 | 9 | LinkedIn Gönderi | regex: `linkedin.com/posts/...`, `linkedin.com/feed/update/...` | `2026-08-05 -- LinkedIn -- Ad Soyad` |
-| 10 | İş İlanı | LinkedIn `/jobs/view/…` ve schema `@JobPosting` | `2026-09-06 -- Is Ilani -- Support Engineer` |
-| 11 | Teknik Dokümantasyon | Belirli dokümantasyon alan adları, GitHub issue/PR permalinkleri, `@TechArticle` / `@APIReference` | `2026-09-06 -- Teknik -- Kurulum` |
-| 12 | Ürün | schema: `@Product` | `2026-08-05 -- Urun -- Urun Adi` |
-| 13 | Makale | schema: `@Article`, `@NewsArticle`, `@BlogPosting` | `2026-06-12 -- Makale -- Yazi Basligi` |
+| 10 | İş İlanı | LinkedIn `/jobs/view/…` & `currentJobId`, ATS alan adları (Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Kariyer.net), `@JobPosting` | `2026-09-06 -- Is Ilani -- Support Engineer` |
+| 11 | Teknik Dokümantasyon | Dokümantasyon alan adları, GitHub issue/PR/discussion/release permalinkleri, Stack Overflow, `@TechArticle` / `@APIReference` | `2026-09-06 -- Teknik -- Kurulum` |
+| 12 | Medya — IMDb | regex: `imdb.com/title/tt…`, schema `@Movie` / `@TVSeries` → `02-Areas/Kisisel/Medya/Izleme` | `12 Angry Men (1957)` |
+| 13 | Medya — Kitap | regex: Goodreads, StoryGraph, 1000Kitap, schema `@Book` → `02-Areas/Kisisel/Medya/Kitaplar` | `1984 (1949)` |
+| 14 | Medya — Oyun | regex: Steam, Epic Games Store, schema `@VideoGame` → `02-Areas/Kisisel/Medya/Oyunlar` | `Baldur's Gate 3 (2023)` |
+| 15 | Ürün | schema: `@Product` | `2026-08-05 -- Urun -- Urun Adi` |
+| 16 | Makale | schema: `@Article`, `@NewsArticle`, `@BlogPosting` | `2026-06-12 -- Makale -- Yazi Basligi` |
+| 17 | Alıntı / İçerik Fikri | yok (elle seçilir) → `00 Inbox` (`blog/feed`) | `2026-12-27 -- Ilham -- Fikir Basligi` |
 
-Tüm şablonlarda ortak: `path: "00 Inbox"`, `behavior: "create"`,
-`type: referans` frontmatter alanı, `source`/`source_type` alanları, ve
-gövdenin sonunda kullanıcının dolduracağı boş bir `## Notlar` bölümü.
+Standart şablonlarda ortak: `path: "00 Inbox"`, `behavior: "create"`,
+`type: referans`, `source`/`source_type` alanları ve gövdenin sonunda `## Notlar`.
+Medya şablonlarında ortak: `Medya.base` şeması (`medya_turu`, `durum`, `baslik`,
+`yil`, `kaynak`, `url`, `tags: [referans, alan/kisisel, kisisel/medya, medya/…]`) ve
+`imdb_import.py` / `goodreads_import.py` / `oyun_import.py` betikleriyle uyumlu `## Notlarım` bölümü.
 
 ## Eşleşme mekaniği
 
@@ -98,6 +106,20 @@ döndürür ve `src/core/popup.ts` içindeki fallback devreye girer:
 konumundan bağımsız bir "en son çare" değil, gerçekten dizinin sıfırıncı
 elemanı. Bu yüzden `_order.json`'da Varsayılan ilk sırada: eşleşmeyen bir
 sayfa Varsayılan'a değil de örneğin Ekşi Entry'ye düşmesin diye.
+
+## 27 Aralık 2026 güncellemesi
+
+- **Medya şablonları (3 yeni):** `medya-imdb`, `medya-kitap`, `medya-oyun`. Doğrudan `02-Areas/Kisisel/Medya/{Izleme,Kitaplar,Oyunlar}` altına `Başlık (Yıl)` adıyla düşer, `Medya.base` panosunda anında görünür ve `imdb_import.py` / `goodreads_import.py` / `oyun_import.py` betiklerinin kimlik alanları (`imdb_id`, `goodreads_id`, `steam_id`) ile `## Notlarım` koruma kuralına uyumludur.
+- **Alıntı / İçerik Fikri (`icerik-ilham`):** Tetikleyicisiz, elle seçilen şablon; seçili metni alıntı bloğuna alır, `kaynak, alan/blog, blog/feed` etiketlerini basar ve `## İçerik Açısı` şablonu ekler.
+- **Seçili metin önceliği:** `varsayilan`, `makale` ve `teknik-dokumantasyon` seçim varsa tüm sayfa yerine seçimi aktarır (Linux Legacy mode URI sınırını aşmadan uzun sayfadan bölüm almak için).
+- **Mevcut şablon düzeltmeleri:**
+  - `is-ilani`: LinkedIn `jobs/search-results` & `jobs/collections` (`currentJobId=`) ve yaygın ATS alan adları eklendi; `/jobs/view/` URL parametreleri temizlenir; oturum açık LinkedIn başlığından `company` fallback'i eklendi; dosya adı kesimi 60 karaktere çekildi.
+  - `teknik-dokumantasyon`: GitHub `/discussions/` ve `/releases/tag/`, `man.archlinux.org`, `docs.astro.build`, `developers.cloudflare.com`, `docs.anthropic.com`, `docs.podman.io`, `*.readthedocs.io` ve `stackoverflow.com/questions/` eklendi.
+  - `youtube`: `/shorts/` tetikleyicileri ve isteğe bağlı `## Seçilen Metin` bloğu eklendi.
+  - `urun`: gövdede `schema.org/` öneki temizlendi, `AggregateOffer` (`lowPrice`) ve dizi `offers[0]` fallback'i eklendi.
+  - `reddit`: boş yazar durumunda çıplak `u/` basması engellendi.
+  - `x`: `time[datetime]` tarih fallback'i ve temiz `source` URL'si eklendi.
+- **Doğrulama:** `validate.py` Medya profilini, `build.py` şablonlar arası property tip çakışmasını denetler. 26 Python testi + 58 resmî Vitest entegrasyon testi geçti.
 
 ## 6 Eylül 2026 güncellemesi
 

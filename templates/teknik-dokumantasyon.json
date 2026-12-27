@@ -5,14 +5,16 @@
   "path": "00 Inbox",
   "context": "",
   "triggers": [
-    "/^https:\\/\\/github\\.com\\/[\\w.-]+\\/[\\w.-]+\\/(issues|pull)\\/\\d+\\/?(?:[?#].*)?$/",
-    "/^https:\\/\\/(help\\.obsidian\\.md|docs\\.python\\.org|developer\\.mozilla\\.org|wiki\\.archlinux\\.org)\\//",
+    "/^https:\\/\\/github\\.com\\/[\\w.-]+\\/[\\w.-]+\\/(?:(?:issues|pull|discussions)\\/\\d+|releases\\/tag\\/[^/?#]+)\\/?(?:[?#].*)?$/",
+    "/^https:\\/\\/(help\\.obsidian\\.md|docs\\.python\\.org|developer\\.mozilla\\.org|wiki\\.archlinux\\.org|man\\.archlinux\\.org|docs\\.astro\\.build|developers\\.cloudflare\\.com|docs\\.anthropic\\.com|docs\\.podman\\.io)\\//",
+    "/^https:\\/\\/[\\w-]+\\.readthedocs\\.io\\//",
+    "/^https:\\/\\/stackoverflow\\.com\\/questions\\/\\d+/",
     "/^https:\\/\\/obsidian\\.md\\/help\\//",
     "schema:@TechArticle",
     "schema:@APIReference"
   ],
-  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} -- Teknik -- {% set clipValue = title %}{% if not clipValue %}{% set clipValue = \"Başlıksız doküman\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,80}}",
-  "noteContentFormat": "{{content}}\n\nKaynak: {{url}}\n\n## Uygulama\n\n- Çözülen sorun / amaç:\n- Ortam ve sürüm:\n- Sonuç / doğrulama:\n\n## Notlar\n\n",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} -- Teknik -- {% set clipValue = title %}{% if not clipValue %}{% set clipValue = \"Başlıksız doküman\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,60}}",
+  "noteContentFormat": "{% if selection %}{{selection}}{% else %}{{content}}{% endif %}\n\nKaynak: {{url}}\n\n## Uygulama\n\n- Çözülen sorun / amaç:\n- Ortam ve sürüm:\n- Sonuç / doğrulama:\n\n## Notlar\n\n",
   "properties": [
     {"name": "type", "value": "referans", "type": "text"},
     {"name": "date", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date"},

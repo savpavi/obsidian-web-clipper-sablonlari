@@ -41,16 +41,30 @@ test.each([
   ['https://github.com/obsidianmd/obsidian-clipper#readme', 'GitHub Repo'],
   ['https://github.com/obsidianmd/obsidian-clipper/issues/12', 'Teknik Dokümantasyon'],
   ['https://github.com/obsidianmd/obsidian-clipper/pull/12', 'Teknik Dokümantasyon'],
+  ['https://github.com/obsidianmd/obsidian-clipper/discussions/42', 'Teknik Dokümantasyon'],
+  ['https://github.com/obsidianmd/obsidian-clipper/releases/tag/v1.0.0', 'Teknik Dokümantasyon'],
   ['https://www.linkedin.com/jobs/view/123456/', 'İş İlanı'],
+  ['https://www.linkedin.com/jobs/collections/recommended/?currentJobId=4414540103', 'İş İlanı'],
+  ['https://www.linkedin.com/jobs/search-results/?keywords=support&currentJobId=4414540103', 'İş İlanı'],
+  ['https://boards.greenhouse.io/example/jobs/12345', 'İş İlanı'],
+  ['https://jobs.ashbyhq.com/example/abc-123', 'İş İlanı'],
   ['https://www.linkedin.com/posts/example', 'LinkedIn Gönderi'],
   ['https://help.obsidian.md/web-clipper/logic', 'Teknik Dokümantasyon'],
+  ['https://docs.astro.build/en/getting-started/', 'Teknik Dokümantasyon'],
+  ['https://stackoverflow.com/questions/12345/sample', 'Teknik Dokümantasyon'],
+  ['https://www.youtube.com/shorts/abc123', 'YouTube Video'],
+  ['https://www.imdb.com/title/tt0050083/', 'Medya — IMDb'],
+  ['https://www.goodreads.com/book/show/40961427-1984', 'Medya — Kitap'],
+  ['https://app.thestorygraph.com/books/abc-123', 'Medya — Kitap'],
+  ['https://store.steampowered.com/app/1086940/Baldurs_Gate_3/', 'Medya — Oyun'],
+  ['https://store.epicgames.com/en-US/p/alan-wake-2', 'Medya — Oyun'],
   ['https://github.com.evil.example/owner/repo', undefined],
   ['https://github.com/owner/repo/issues', undefined],
 ])('URL %s → %s', async (url, name) => {
   expect((await findMatchingTemplate(url, async () => []))?.name).toBe(name);
 });
 
-test.each(['is-ilani', 'teknik-dokumantasyon'])('yeni şablon mevcut: %s', slug => {
+test.each(['is-ilani', 'teknik-dokumantasyon', 'medya-imdb', 'medya-kitap', 'medya-oyun', 'icerik-ilham'])('yeni şablon mevcut: %s', slug => {
   expect(existsSync(join(root, 'templates', slug + '.json'))).toBe(true);
 });
 
@@ -156,6 +170,158 @@ test('tüm şablonlar boş sayfa verileriyle ifadeleri çözer', async () => {
     const r = await render(slug);
     expect(r.name).not.toMatch(/Invalid Date|\{[{%]/);
     expect(r.body).not.toMatch(/\{[{%]/);
-    expect(r.props.title).not.toBe('');
+    expect(r.props.title ?? r.props.baslik).not.toBe('');
   }
+});
+
+test('Medya IMDb film şeması Medya.base alanlarını ve dosya adını doğru üretir', async () => {
+  const r = await render('medya-imdb', {
+    url: 'https://www.imdb.com/title/tt0050083/?ref_=wl_li_tt',
+    schemaOrgData: {
+      '@type': 'Movie',
+      name: '12 Angry Men',
+      datePublished: '1957-04-10',
+      duration: 'PT1H36M',
+      genre: ['Crime', 'Drama'],
+      director: [{ '@type': 'Person', name: 'Sidney Lumet' }],
+      aggregateRating: { ratingValue: 9.0, ratingCount: 1017725 },
+      description: 'The jury in a New York City murder trial.',
+    },
+  });
+  expect(r.name).toBe('12 Angry Men (1957)');
+  expect(r.props.medya_turu).toBe('film');
+  expect(r.props.durum).toBe('izlenecek');
+  expect(r.props.yil).toBe('1957');
+  expect(r.props.imdb_puani).toBe('9');
+  expect(r.props.sure_dk).toBe('96');
+  expect(r.props.imdb_id).toBe('tt0050083');
+  expect(r.props.url).toBe('https://www.imdb.com/title/tt0050083/');
+  expect(r.props.yonetmen).toBe('Sidney Lumet');
+  expect(r.props.tags).toContain('medya/film');
+  expect(r.body).toContain('## Notlarım');
+});
+
+test('Medya IMDb dizi şeması medya_turu ve etiketi dizi yapar', async () => {
+  const r = await render('medya-imdb', {
+    url: 'https://www.imdb.com/title/tt0903747/',
+    schemaOrgData: {
+      '@type': 'TVSeries',
+      name: 'Breaking Bad',
+      datePublished: '2008-01-20',
+      genre: ['Crime', 'Drama'],
+      creator: [{ '@type': 'Person', name: 'Vince Gilligan' }],
+      aggregateRating: { ratingValue: 9.5, ratingCount: 2000000 },
+    },
+  });
+  expect(r.name).toBe('Breaking Bad (2008)');
+  expect(r.props.medya_turu).toBe('dizi');
+  expect(r.props.tags).toContain('medya/dizi');
+  expect(r.props.yonetmen).toBe('Vince Gilligan');
+});
+
+test('Medya Kitap Goodreads HTML + JSON-LD alanlarını çıkarır', async () => {
+  const html = `<html><body>
+    <h1 data-testid="bookTitle">1984</h1>
+    <p data-testid="publicationInfo">First published June 8, 1949</p>
+    <div data-testid="description">Big Brother is watching you.</div>
+  </body></html>`;
+  const r = await render('medya-kitap', {
+    url: 'https://www.goodreads.com/book/show/40961427-1984?from_search=true',
+    schemaOrgData: {
+      '@type': 'Book',
+      name: '1984',
+      numberOfPages: 298,
+      author: [{ '@type': 'Person', name: 'George Orwell' }],
+    },
+  }, html);
+  expect(r.name).toBe('1984 (1949)');
+  expect(r.props.baslik).toBe('1984');
+  expect(r.props.yazar).toBe('George Orwell');
+  expect(r.props.yil).toBe('1949');
+  expect(r.props.sayfa).toBe('298');
+  expect(r.props.goodreads_id).toBe('40961427');
+  expect(r.props.url).toBe('https://www.goodreads.com/book/show/40961427');
+  expect(r.props.kaynak).toBe('goodreads');
+  expect(r.body).toContain('## Notlarım');
+});
+
+test('Medya Oyun Steam DOM alanlarını temiz çıkarır', async () => {
+  const html = `<html><body>
+    <div id="appHubAppName">Baldur's Gate 3™</div>
+    <div class="release_date"><div class="date">3 Aug, 2023</div></div>
+    <div id="developers_list"><a href="#">Larian Studios</a></div>
+    <a class="app_tag">RPG</a><a class="app_tag">Story Rich</a>
+    <div class="game_description_snippet">Gather your party.</div>
+  </body></html>`;
+  const r = await render('medya-oyun', {
+    url: 'https://store.steampowered.com/app/1086940/Baldurs_Gate_3/?snr=1_4_4__129',
+    title: "Save 35% on Baldur's Gate 3 on Steam",
+  }, html);
+  expect(r.name).toBe("Baldur's Gate 3 (2023)");
+  expect(r.props.baslik).toBe("Baldur's Gate 3");
+  expect(r.props.yil).toBe('2023');
+  expect(r.props.steam_id).toBe('1086940');
+  expect(r.props.platform).toBe('steam');
+  expect(r.props.gelistirici).toBe('Larian Studios');
+  expect(r.props.turler).toContain('RPG');
+  expect(r.props.url).toBe('https://store.steampowered.com/app/1086940/');
+  expect(r.body).toContain('## Notlarım');
+});
+
+test('Alıntı / İçerik Fikri seçimi alıntı bloğuna alır ve blog/feed etiketi basar', async () => {
+  const r = await render('icerik-ilham', {
+    url: 'https://example.com/post',
+    title: 'Harika Bir Fikir',
+    selection: 'Buradan iyi bir Shorts çıkar.',
+  });
+  expect(r.name).toBe('2026-09-06 -- Ilham -- Harika Bir Fikir');
+  expect(r.props.tags).toBe('kaynak, alan/blog, blog/feed');
+  expect(r.body).toContain('> Buradan iyi bir Shorts çıkar.');
+  expect(r.body).toContain('## İçerik Açısı');
+});
+
+test.each(['varsayilan', 'makale', 'teknik-dokumantasyon'])('%s seçim varsa tam içerik yerine seçimi kullanır', async slug => {
+  const r = await render(slug, { title: 'Uzun Sayfa', selection: 'Kısa seçim', content: 'Çok uzun gövde' });
+  expect(r.body).toContain('Kısa seçim');
+  expect(r.body).not.toContain('Çok uzun gövde');
+});
+
+test('Ürün gövdesinde schema.org öneki temizlenir ve AggregateOffer lowPrice desteklenir', async () => {
+  const r = await render('urun', {
+    title: 'Kulaklık',
+    schemaOrgData: {
+      '@type': 'Product',
+      name: 'Kulaklık',
+      offers: { lowPrice: 1299, priceCurrency: 'TRY', availability: 'https://schema.org/InStock' },
+    },
+  });
+  expect(r.props.price).toBe('1299');
+  expect(r.props.availability).toBe('InStock');
+  expect(r.body).toContain('**Durum:** InStock');
+  expect(r.body).not.toContain('https://schema.org/InStock');
+});
+
+test('Reddit boş yazar durumunda çıplak u/ üretmez', async () => {
+  const r = await render('reddit', { url: 'https://old.reddit.com/r/linux/comments/abc/test/', title: 'Test' });
+  expect(r.props.author).toBe('');
+});
+
+test('İş ilanı LinkedIn başlığından şirket çıkarır ve view URL parametrelerini temizler', async () => {
+  const r = await render('is-ilani', {
+    url: 'https://www.linkedin.com/jobs/view/4414540103/?trackingId=abc&refId=xyz',
+    title: 'Support Specialist | Acme Corp | LinkedIn',
+    selection: 'About the job',
+  });
+  expect(r.props.company).toBe('Acme Corp');
+  expect(r.props.source).toBe('https://www.linkedin.com/jobs/view/4414540103/');
+});
+
+test('X gönderisi time[datetime] fallback ve temiz source URL kullanır', async () => {
+  const html = `<html><body><time datetime="2026-08-20T14:30:00.000Z"></time><div data-testid="tweetText">Merhaba</div></body></html>`;
+  const r = await render('x', {
+    url: 'https://x.com/ege/status/999888?s=20&t=abc',
+  }, html);
+  expect(r.props.date).toBe('2026-08-20');
+  expect(r.props.source).toBe('https://x.com/ege/status/999888');
+  expect(r.name).toBe('2026-08-20 -- X -- ege -- 999888');
 });

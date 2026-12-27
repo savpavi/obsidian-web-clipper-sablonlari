@@ -11,8 +11,12 @@
     "sbllinkedin",
     "sblisilani",
     "sblteknikdokumantasyon",
+    "sblmedyaimdb",
+    "sblmedyakitap",
+    "sblmedyaoyun",
     "sblurun",
-    "sblmakale"
+    "sblmakale",
+    "sblicerikilham"
   ],
   "vaults": [
     "Aktif Kasa"
@@ -107,12 +111,32 @@
       "defaultValue": ""
     },
     {
+      "name": "durum",
+      "type": "text",
+      "defaultValue": ""
+    },
+    {
+      "name": "eklenme_tarihi",
+      "type": "date",
+      "defaultValue": ""
+    },
+    {
       "name": "employment_type",
       "type": "text",
       "defaultValue": ""
     },
     {
       "name": "entry_id",
+      "type": "text",
+      "defaultValue": ""
+    },
+    {
+      "name": "gelistirici",
+      "type": "multitext",
+      "defaultValue": ""
+    },
+    {
+      "name": "goodreads_id",
       "type": "text",
       "defaultValue": ""
     },
@@ -127,13 +151,53 @@
       "defaultValue": ""
     },
     {
+      "name": "imdb_id",
+      "type": "text",
+      "defaultValue": ""
+    },
+    {
+      "name": "imdb_oy",
+      "type": "number",
+      "defaultValue": ""
+    },
+    {
+      "name": "imdb_puani",
+      "type": "number",
+      "defaultValue": ""
+    },
+    {
+      "name": "isbn13",
+      "type": "text",
+      "defaultValue": ""
+    },
+    {
+      "name": "kaynak",
+      "type": "text",
+      "defaultValue": ""
+    },
+    {
+      "name": "liste",
+      "type": "multitext",
+      "defaultValue": ""
+    },
+    {
       "name": "location",
+      "type": "text",
+      "defaultValue": ""
+    },
+    {
+      "name": "medya_turu",
       "type": "text",
       "defaultValue": ""
     },
     {
       "name": "moc",
       "type": "text",
+      "defaultValue": ""
+    },
+    {
+      "name": "platform",
+      "type": "multitext",
       "defaultValue": ""
     },
     {
@@ -162,6 +226,11 @@
       "defaultValue": ""
     },
     {
+      "name": "sayfa",
+      "type": "number",
+      "defaultValue": ""
+    },
+    {
       "name": "score",
       "type": "text",
       "defaultValue": ""
@@ -187,6 +256,11 @@
       "defaultValue": ""
     },
     {
+      "name": "steam_id",
+      "type": "text",
+      "defaultValue": ""
+    },
+    {
       "name": "store",
       "type": "text",
       "defaultValue": ""
@@ -194,6 +268,11 @@
     {
       "name": "subreddit",
       "type": "text",
+      "defaultValue": ""
+    },
+    {
+      "name": "sure_dk",
+      "type": "number",
       "defaultValue": ""
     },
     {
@@ -212,7 +291,17 @@
       "defaultValue": ""
     },
     {
+      "name": "turler",
+      "type": "multitext",
+      "defaultValue": ""
+    },
+    {
       "name": "type",
+      "type": "text",
+      "defaultValue": ""
+    },
+    {
+      "name": "url",
       "type": "text",
       "defaultValue": ""
     },
@@ -224,6 +313,31 @@
     {
       "name": "workplace_type",
       "type": "text",
+      "defaultValue": ""
+    },
+    {
+      "name": "yayin_tarihi",
+      "type": "date",
+      "defaultValue": ""
+    },
+    {
+      "name": "yayinevi",
+      "type": "text",
+      "defaultValue": ""
+    },
+    {
+      "name": "yazar",
+      "type": "text",
+      "defaultValue": ""
+    },
+    {
+      "name": "yil",
+      "type": "number",
+      "defaultValue": ""
+    },
+    {
+      "name": "yonetmen",
+      "type": "multitext",
       "defaultValue": ""
     }
   ],
@@ -242,7 +356,7 @@
     "context": "",
     "triggers": [],
     "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} -- Klip -- {% set clipValue = title %}{% if not clipValue %}{% set clipValue = \"Başlıksız\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,60}}",
-    "noteContentFormat": "{{content}}\n\n---\n\n## Notlar\n\n",
+    "noteContentFormat": "{% if selection %}{{selection}}{% else %}{{content}}{% endif %}\n\n---\n\n## Notlar\n\n",
     "properties": [
       {
         "name": "type",
@@ -479,10 +593,13 @@
       "https://www.youtube.com/watch",
       "https://youtube.com/watch",
       "https://m.youtube.com/watch",
+      "https://www.youtube.com/shorts/",
+      "https://youtube.com/shorts/",
+      "https://m.youtube.com/shorts/",
       "https://youtu.be/"
     ],
     "noteNameFormat": "{% set clipValue = schema:@VideoObject:uploadDate %}{% if not clipValue %}{% set clipValue = date %}{% endif %}{{clipValue|date:\"YYYY-MM-DD\"}} -- YouTube -- {% set clipValue = schema:@VideoObject:name %}{% if not clipValue %}{% set clipValue = title %}{% endif %}{% if not clipValue %}{% set clipValue = \"Başlıksız\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,60}}",
-    "noteContentFormat": "![video]({{url}})\n\n---\n\n## Açıklama\n\n{{schema:@VideoObject:description|slice:0,2000|trim}}\n\n---\n\n## Notlar\n\n",
+    "noteContentFormat": "![video]({{url}})\n\n---\n\n{% if selection %}## Seçilen Metin\n\n{{selection}}\n\n---\n\n{% endif %}## Açıklama\n\n{{schema:@VideoObject:description|slice:0,2000|trim}}\n\n---\n\n## Notlar\n\n",
     "properties": [
       {
         "name": "type",
@@ -632,8 +749,8 @@
       "/^https:\\/\\/x\\.com\\/[A-Za-z0-9_]+\\/status\\/\\d+/",
       "/^https:\\/\\/twitter\\.com\\/[A-Za-z0-9_]+\\/status\\/\\d+/"
     ],
-    "noteNameFormat": "{% set clipValue = published %}{% if not clipValue %}{% set clipValue = date %}{% endif %}{{clipValue|date:\"YYYY-MM-DD\"}} -- X -- {{url|split:\"/\"|slice:3,4|first}} -- {{url|split:\"/status/\"|last|split:\"/\"|first|split:\"?\"|first|split:\"#\"|first}}",
-    "noteContentFormat": "![tweet]({{url}})\n\n---\n\n{{selectorHtml:div[data-testid=\"tweetText\"]|first|markdown|trim}}\n\n---\n\n## Notlar\n\n",
+    "noteNameFormat": "{% set clipValue = published %}{% if not clipValue %}{% set clipValue = selector:time?datetime|first %}{% endif %}{% if not clipValue %}{% set clipValue = date %}{% endif %}{{clipValue|date:\"YYYY-MM-DD\"}} -- X -- {{url|split:\"/\"|slice:3,4|first}} -- {{url|split:\"/status/\"|last|split:\"/\"|first|split:\"?\"|first|split:\"#\"|first}}",
+    "noteContentFormat": "![tweet]({{url|split:\"?\"|first|split:\"#\"|first}})\n\n---\n\n{{selectorHtml:div[data-testid=\"tweetText\"]|first|markdown|trim}}\n\n---\n\n## Notlar\n\n",
     "properties": [
       {
         "name": "type",
@@ -643,7 +760,7 @@
       },
       {
         "name": "date",
-        "value": "{% set clipValue = published %}{% if not clipValue %}{% set clipValue = date %}{% endif %}{{clipValue|date:\"YYYY-MM-DD\"}}",
+        "value": "{% set clipValue = published %}{% if not clipValue %}{% set clipValue = selector:time?datetime|first %}{% endif %}{% if not clipValue %}{% set clipValue = date %}{% endif %}{{clipValue|date:\"YYYY-MM-DD\"}}",
         "type": "date",
         "id": "sblxp1"
       },
@@ -661,7 +778,7 @@
       },
       {
         "name": "source",
-        "value": "{{url}}",
+        "value": "{{url|split:\"?\"|first|split:\"#\"|first}}",
         "type": "text",
         "id": "sblxp4"
       },
@@ -760,7 +877,7 @@
       },
       {
         "name": "author",
-        "value": "u/{{selector:shreddit-post?author}}",
+        "value": "{% set clipAuthor = selector:shreddit-post?author %}{% if clipAuthor %}u/{{clipAuthor}}{% endif %}",
         "type": "multitext",
         "id": "sblredditp8"
       },
@@ -920,10 +1037,13 @@
     "context": "",
     "triggers": [
       "/^https:\\/\\/(www\\.)?linkedin\\.com\\/jobs\\/view\\/[^/?#]+\\/?(?:[?#].*)?$/",
+      "/^https:\\/\\/(www\\.)?linkedin\\.com\\/jobs\\/(?:search|search-results|collections)\\/.*[?&]currentJobId=\\d+/",
+      "/^https:\\/\\/(?:boards\\.greenhouse\\.io|job-boards\\.greenhouse\\.io|jobs\\.lever\\.co|jobs\\.ashbyhq\\.com|apply\\.workable\\.com|jobs\\.smartrecruiters\\.com)\\//",
+      "/^https:\\/\\/(www\\.)?kariyer\\.net\\/is-ilani\\//",
       "schema:@JobPosting"
     ],
-    "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} -- Is Ilani -- {% set clipValue = schema:@JobPosting:title %}{% if not clipValue %}{% set clipValue = title %}{% endif %}{% if not clipValue %}{% set clipValue = \"Başlıksız ilan\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,80}}",
-    "noteContentFormat": "## İlan\n\n{% if selection %}{{selection}}{% elseif schema:@JobPosting:description %}{{schema:@JobPosting:description|markdown}}{% elseif content %}{{content}}{% else %}İlan metni alınamadı. Sayfada metni seçip yeniden klipleyin.{% endif %}\n\nKaynak: {{url}}\n\n## Değerlendirme\n\n- Doğrudan eşleşen deneyim:\n- Aktarılabilir beceriler:\n- Eksikler / sorulacak sorular:\n\n## Notlar\n\n",
+    "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} -- Is Ilani -- {% set clipValue = schema:@JobPosting:title %}{% if not clipValue %}{% set clipValue = title|split:\" \\\\| LinkedIn\"|first|trim %}{% endif %}{% if not clipValue %}{% set clipValue = \"Başlıksız ilan\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,60}}",
+    "noteContentFormat": "## İlan\n\n{% if selection %}{{selection}}{% elseif schema:@JobPosting:description %}{{schema:@JobPosting:description|markdown}}{% elseif content %}{{content}}{% else %}İlan metni alınamadı. Sayfada metni seçip yeniden klipleyin.{% endif %}\n\nKaynak: {% if url contains \"linkedin.com/jobs/view/\" %}{{url|split:\"?\"|first|split:\"#\"|first}}{% else %}{{url}}{% endif %}\n\n## Değerlendirme\n\n- Doğrudan eşleşen deneyim:\n- Aktarılabilir beceriler:\n- Eksikler / sorulacak sorular:\n\n## Notlar\n\n",
     "properties": [
       {
         "name": "type",
@@ -951,7 +1071,7 @@
       },
       {
         "name": "source",
-        "value": "{{url}}",
+        "value": "{% if url contains \"linkedin.com/jobs/view/\" %}{{url|split:\"?\"|first|split:\"#\"|first}}{% else %}{{url}}{% endif %}",
         "type": "text",
         "id": "sblisilanip4"
       },
@@ -963,7 +1083,7 @@
       },
       {
         "name": "title",
-        "value": "{% set clipValue = schema:@JobPosting:title %}{% if not clipValue %}{% set clipValue = title %}{% endif %}{% if not clipValue %}{% set clipValue = \"Başlıksız ilan\" %}{% endif %}{{clipValue}}",
+        "value": "{% set clipValue = schema:@JobPosting:title %}{% if not clipValue %}{% set clipValue = title|split:\" \\\\| LinkedIn\"|first|trim %}{% endif %}{% if not clipValue %}{% set clipValue = \"Başlıksız ilan\" %}{% endif %}{{clipValue}}",
         "type": "text",
         "id": "sblisilanip6"
       },
@@ -987,7 +1107,7 @@
       },
       {
         "name": "company",
-        "value": "{{schema:@JobPosting:hiringOrganization.name}}",
+        "value": "{% set comp = schema:@JobPosting:hiringOrganization.name %}{% if not comp and title contains \" | LinkedIn\" %}{% set liTitle = title|split:\" \\\\| LinkedIn\"|first %}{% if liTitle contains \" | \" %}{% set comp = liTitle|split:\" \\\\| \"|last|trim %}{% endif %}{% endif %}{{comp}}",
         "type": "text",
         "id": "sblisilanip10"
       },
@@ -1031,14 +1151,16 @@
     "path": "00 Inbox",
     "context": "",
     "triggers": [
-      "/^https:\\/\\/github\\.com\\/[\\w.-]+\\/[\\w.-]+\\/(issues|pull)\\/\\d+\\/?(?:[?#].*)?$/",
-      "/^https:\\/\\/(help\\.obsidian\\.md|docs\\.python\\.org|developer\\.mozilla\\.org|wiki\\.archlinux\\.org)\\//",
+      "/^https:\\/\\/github\\.com\\/[\\w.-]+\\/[\\w.-]+\\/(?:(?:issues|pull|discussions)\\/\\d+|releases\\/tag\\/[^/?#]+)\\/?(?:[?#].*)?$/",
+      "/^https:\\/\\/(help\\.obsidian\\.md|docs\\.python\\.org|developer\\.mozilla\\.org|wiki\\.archlinux\\.org|man\\.archlinux\\.org|docs\\.astro\\.build|developers\\.cloudflare\\.com|docs\\.anthropic\\.com|docs\\.podman\\.io)\\//",
+      "/^https:\\/\\/[\\w-]+\\.readthedocs\\.io\\//",
+      "/^https:\\/\\/stackoverflow\\.com\\/questions\\/\\d+/",
       "/^https:\\/\\/obsidian\\.md\\/help\\//",
       "schema:@TechArticle",
       "schema:@APIReference"
     ],
-    "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} -- Teknik -- {% set clipValue = title %}{% if not clipValue %}{% set clipValue = \"Başlıksız doküman\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,80}}",
-    "noteContentFormat": "{{content}}\n\nKaynak: {{url}}\n\n## Uygulama\n\n- Çözülen sorun / amaç:\n- Ortam ve sürüm:\n- Sonuç / doğrulama:\n\n## Notlar\n\n",
+    "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} -- Teknik -- {% set clipValue = title %}{% if not clipValue %}{% set clipValue = \"Başlıksız doküman\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,60}}",
+    "noteContentFormat": "{% if selection %}{{selection}}{% else %}{{content}}{% endif %}\n\nKaynak: {{url}}\n\n## Uygulama\n\n- Çözülen sorun / amaç:\n- Ortam ve sürüm:\n- Sonuç / doğrulama:\n\n## Notlar\n\n",
     "properties": [
       {
         "name": "type",
@@ -1103,6 +1225,352 @@
     ],
     "id": "sblteknikdokumantasyon"
   },
+  "template_sblmedyaimdb": {
+    "schemaVersion": "0.1.0",
+    "name": "Medya — IMDb",
+    "behavior": "create",
+    "path": "02-Areas/Kisisel/Medya/Izleme",
+    "context": "",
+    "triggers": [
+      "/^https:\\/\\/(www\\.|m\\.)?imdb\\.com\\/title\\/tt\\d+/",
+      "schema:@Movie",
+      "schema:@TVSeries"
+    ],
+    "noteNameFormat": "{% set baslik = schema:@Movie:name %}{% if not baslik %}{% set baslik = schema:@TVSeries:name %}{% endif %}{% if not baslik %}{% set baslik = schema:@TVEpisode:name %}{% endif %}{% if not baslik %}{% set baslik = title|split:\" \\\\(\"|first|split:\" - IMDb\"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{% set hamYil = schema:@Movie:datePublished|slice:0,4 %}{% if not hamYil %}{% set hamYil = schema:@TVSeries:datePublished|slice:0,4 %}{% endif %}{% if not hamYil %}{% set hamYil = schema:@TVEpisode:datePublished|slice:0,4 %}{% endif %}{% if not hamYil %}{% set tYil = title|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if tYil != title %}{% set hamYil = tYil %}{% endif %}{% endif %}{% set temizAd = baslik|replace:\":\":\" - \"|safe_name:linux|slice:0,100 %}{% if hamYil %}{{temizAd}} ({{hamYil}}){% else %}{{temizAd}}{% endif %}",
+    "noteContentFormat": "{% set baslik = schema:@Movie:name %}{% if not baslik %}{% set baslik = schema:@TVSeries:name %}{% endif %}{% if not baslik %}{% set baslik = schema:@TVEpisode:name %}{% endif %}{% if not baslik %}{% set baslik = title|split:\" \\\\(\"|first|split:\" - IMDb\"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{% set hamYil = schema:@Movie:datePublished|slice:0,4 %}{% if not hamYil %}{% set hamYil = schema:@TVSeries:datePublished|slice:0,4 %}{% endif %}{% if not hamYil %}{% set hamYil = schema:@TVEpisode:datePublished|slice:0,4 %}{% endif %}{% if not hamYil %}{% set tYil = title|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if tYil != title %}{% set hamYil = tYil %}{% endif %}{% endif %}{% set turEtiket = \"Film\" %}{% if schema:@TVSeries:name %}{% set turEtiket = \"Dizi\" %}{% elseif schema:@TVEpisode:name %}{% set turEtiket = \"Bölüm\" %}{% endif %}{% set turlerStr = schema:@Movie:genre|join:\", \" %}{% if not turlerStr %}{% set turlerStr = schema:@TVSeries:genre|join:\", \" %}{% endif %}{% if not turlerStr %}{% set turlerStr = schema:@TVEpisode:genre|join:\", \" %}{% endif %}{% set yonetmenStr = schema:@Movie:director|map:x => x.name|join:\", \" %}{% if not yonetmenStr %}{% set yonetmenStr = schema:@TVSeries:creator|map:x => x.name|join:\", \" %}{% endif %}{% set puan = schema:@Movie:aggregateRating.ratingValue %}{% if not puan %}{% set puan = schema:@TVSeries:aggregateRating.ratingValue %}{% endif %}{% if not puan %}{% set puan = schema:@TVEpisode:aggregateRating.ratingValue %}{% endif %}{% set imdbId = \"\" %}{% if url contains \"/title/tt\" %}{% set imdbId = url|split:\"/title/\"|last|split:\"/\"|first|split:\"?\"|first|split:\"#\"|first %}{% endif %}{% set temizUrl = url|split:\"?\"|first %}{% if imdbId %}{% set temizUrl = \"https://www.imdb.com/title/\" %}{% endif %}{% set aciklama = schema:@Movie:description %}{% if not aciklama %}{% set aciklama = schema:@TVSeries:description %}{% endif %}{% if not aciklama %}{% set aciklama = description %}{% endif %}# {% if hamYil %}{{baslik}} ({{hamYil}}){% else %}{{baslik}}{% endif %}\n\n- **Tür:** {{turEtiket}}{% if turlerStr %} · {{turlerStr}}{% endif %}\n{% if yonetmenStr %}- **Yönetmen:** {{yonetmenStr}}\n{% endif %}- {% if puan %}**IMDb:** {{puan}}/10 · {% endif %}**Bağlantı:** {% if imdbId %}[{{imdbId}}](https://www.imdb.com/title/{{imdbId}}/){% else %}[IMDb]({{temizUrl}}){% endif %}\n{% if aciklama %}\n> {{aciklama|trim}}\n{% endif %}\n## Notlarım\n<!-- Kendi notlarını buraya yazabilirsin; yeniden içe aktarımda bu bölüm korunur. -->\n",
+    "properties": [
+      {
+        "name": "type",
+        "value": "referans",
+        "type": "text",
+        "id": "sblmedyaimdbp0"
+      },
+      {
+        "name": "date",
+        "value": "{{date|date:\"YYYY-MM-DD\"}}",
+        "type": "date",
+        "id": "sblmedyaimdbp1"
+      },
+      {
+        "name": "tags",
+        "value": "{% if schema:@TVSeries:name %}referans, alan/kisisel, kisisel/medya, medya/dizi{% elseif schema:@TVEpisode:name %}referans, alan/kisisel, kisisel/medya, medya/bolum{% else %}referans, alan/kisisel, kisisel/medya, medya/film{% endif %}",
+        "type": "multitext",
+        "id": "sblmedyaimdbp2"
+      },
+      {
+        "name": "medya_turu",
+        "value": "{% if schema:@TVSeries:name %}dizi{% elseif schema:@TVEpisode:name %}bolum{% else %}film{% endif %}",
+        "type": "text",
+        "id": "sblmedyaimdbp3"
+      },
+      {
+        "name": "durum",
+        "value": "izlenecek",
+        "type": "text",
+        "id": "sblmedyaimdbp4"
+      },
+      {
+        "name": "baslik",
+        "value": "{% set baslik = schema:@Movie:name %}{% if not baslik %}{% set baslik = schema:@TVSeries:name %}{% endif %}{% if not baslik %}{% set baslik = schema:@TVEpisode:name %}{% endif %}{% if not baslik %}{% set baslik = title|split:\" \\\\(\"|first|split:\" - IMDb\"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{{baslik}}",
+        "type": "text",
+        "id": "sblmedyaimdbp5"
+      },
+      {
+        "name": "yil",
+        "value": "{% set hamYil = schema:@Movie:datePublished|slice:0,4 %}{% if not hamYil %}{% set hamYil = schema:@TVSeries:datePublished|slice:0,4 %}{% endif %}{% if not hamYil %}{% set hamYil = schema:@TVEpisode:datePublished|slice:0,4 %}{% endif %}{% if not hamYil %}{% set tYil = title|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if tYil != title %}{% set hamYil = tYil %}{% endif %}{% endif %}{{hamYil}}",
+        "type": "number",
+        "id": "sblmedyaimdbp6"
+      },
+      {
+        "name": "imdb_puani",
+        "value": "{% if schema:@Movie:aggregateRating.ratingValue %}{{schema:@Movie:aggregateRating.ratingValue}}{% elseif schema:@TVSeries:aggregateRating.ratingValue %}{{schema:@TVSeries:aggregateRating.ratingValue}}{% elseif schema:@TVEpisode:aggregateRating.ratingValue %}{{schema:@TVEpisode:aggregateRating.ratingValue}}{% endif %}",
+        "type": "number",
+        "id": "sblmedyaimdbp7"
+      },
+      {
+        "name": "sure_dk",
+        "value": "{% set hamSure = schema:@Movie:duration %}{% if not hamSure %}{% set hamSure = schema:@TVEpisode:duration %}{% endif %}{% if hamSure %}{% set saat = hamSure|duration:\"H\" %}{% set dk = hamSure|duration:\"m\" %}{% if saat == \"0\" %}{{dk}}{% elseif saat == \"1\" %}{{dk|calc:\"+60\"}}{% elseif saat == \"2\" %}{{dk|calc:\"+120\"}}{% elseif saat == \"3\" %}{{dk|calc:\"+180\"}}{% elseif saat == \"4\" %}{{dk|calc:\"+240\"}}{% elseif saat == \"5\" %}{{dk|calc:\"+300\"}}{% endif %}{% endif %}",
+        "type": "number",
+        "id": "sblmedyaimdbp8"
+      },
+      {
+        "name": "turler",
+        "value": "{% if schema:@Movie:genre %}{{schema:@Movie:genre}}{% elseif schema:@TVSeries:genre %}{{schema:@TVSeries:genre}}{% elseif schema:@TVEpisode:genre %}{{schema:@TVEpisode:genre}}{% endif %}",
+        "type": "multitext",
+        "id": "sblmedyaimdbp9"
+      },
+      {
+        "name": "yonetmen",
+        "value": "{% if schema:@Movie:director %}{{schema:@Movie:director|map:x => x.name|join:\", \"}}{% elseif schema:@TVSeries:creator %}{{schema:@TVSeries:creator|map:x => x.name|join:\", \"}}{% elseif schema:@TVEpisode:director %}{{schema:@TVEpisode:director|map:x => x.name|join:\", \"}}{% endif %}",
+        "type": "multitext",
+        "id": "sblmedyaimdbp10"
+      },
+      {
+        "name": "yayin_tarihi",
+        "value": "{% if schema:@Movie:datePublished %}{{schema:@Movie:datePublished|date:\"YYYY-MM-DD\"}}{% elseif schema:@TVSeries:datePublished %}{{schema:@TVSeries:datePublished|date:\"YYYY-MM-DD\"}}{% elseif schema:@TVEpisode:datePublished %}{{schema:@TVEpisode:datePublished|date:\"YYYY-MM-DD\"}}{% endif %}",
+        "type": "date",
+        "id": "sblmedyaimdbp11"
+      },
+      {
+        "name": "eklenme_tarihi",
+        "value": "{{date|date:\"YYYY-MM-DD\"}}",
+        "type": "date",
+        "id": "sblmedyaimdbp12"
+      },
+      {
+        "name": "imdb_id",
+        "value": "{% if url contains \"/title/tt\" %}{{url|split:\"/title/\"|last|split:\"/\"|first|split:\"?\"|first|split:\"#\"|first}}{% endif %}",
+        "type": "text",
+        "id": "sblmedyaimdbp13"
+      },
+      {
+        "name": "imdb_oy",
+        "value": "{% if schema:@Movie:aggregateRating.ratingCount %}{{schema:@Movie:aggregateRating.ratingCount}}{% elseif schema:@TVSeries:aggregateRating.ratingCount %}{{schema:@TVSeries:aggregateRating.ratingCount}}{% elseif schema:@TVEpisode:aggregateRating.ratingCount %}{{schema:@TVEpisode:aggregateRating.ratingCount}}{% endif %}",
+        "type": "number",
+        "id": "sblmedyaimdbp14"
+      },
+      {
+        "name": "url",
+        "value": "{% if url contains \"/title/tt\" %}https://www.imdb.com/title/{{url|split:\"/title/\"|last|split:\"/\"|first|split:\"?\"|first|split:\"#\"|first}}/{% else %}{{url|split:\"?\"|first}}{% endif %}",
+        "type": "text",
+        "id": "sblmedyaimdbp15"
+      },
+      {
+        "name": "kaynak",
+        "value": "imdb",
+        "type": "text",
+        "id": "sblmedyaimdbp16"
+      },
+      {
+        "name": "liste",
+        "value": "watchlist",
+        "type": "multitext",
+        "id": "sblmedyaimdbp17"
+      }
+    ],
+    "id": "sblmedyaimdb"
+  },
+  "template_sblmedyakitap": {
+    "schemaVersion": "0.1.0",
+    "name": "Medya — Kitap",
+    "behavior": "create",
+    "path": "02-Areas/Kisisel/Medya/Kitaplar",
+    "context": "",
+    "triggers": [
+      "/^https:\\/\\/(www\\.)?goodreads\\.com\\/book\\/show\\/\\d+/",
+      "/^https:\\/\\/app\\.thestorygraph\\.com\\/books\\//",
+      "/^https:\\/\\/(www\\.)?1000kitap\\.com\\/kitap(lar)?\\//",
+      "schema:@Book"
+    ],
+    "noteNameFormat": "{% set baslik = schema:@Book:name %}{% if not baslik %}{% set baslik = selector:[data-testid=\"bookTitle\"]|first|trim %}{% endif %}{% if not baslik %}{% set baslik = title|split:\" by \"|first|split:\" \\\\| \"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{% set hamYil = schema:@Book:datePublished|slice:0,4 %}{% if not hamYil %}{% set pubInfo = selector:[data-testid=\"publicationInfo\"]|first %}{% if pubInfo %}{% set pYil = pubInfo|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if pYil != pubInfo %}{% set hamYil = pYil %}{% endif %}{% endif %}{% endif %}{% set temizAd = baslik|replace:\":\":\" - \"|safe_name:linux|slice:0,100 %}{% if hamYil %}{{temizAd}} ({{hamYil}}){% else %}{{temizAd}}{% endif %}",
+    "noteContentFormat": "{% set baslik = schema:@Book:name %}{% if not baslik %}{% set baslik = selector:[data-testid=\"bookTitle\"]|first|trim %}{% endif %}{% if not baslik %}{% set baslik = title|split:\" by \"|first|split:\" \\\\| \"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{% set hamYil = schema:@Book:datePublished|slice:0,4 %}{% if not hamYil %}{% set pubInfo = selector:[data-testid=\"publicationInfo\"]|first %}{% if pubInfo %}{% set pYil = pubInfo|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if pYil != pubInfo %}{% set hamYil = pYil %}{% endif %}{% endif %}{% endif %}{% set yazarStr = schema:@Book:author[0].name %}{% if not yazarStr %}{% set yazarStr = schema:@Book:author.name %}{% endif %}{% if not yazarStr %}{% set yazarStr = author %}{% endif %}{% set grId = \"\" %}{% if url contains \"goodreads.com/book/show/\" %}{% set grId = url|split:\"/book/show/\"|last|split:\"-\"|first|split:\".\"|first|split:\"?\"|first|split:\"#\"|first %}{% endif %}{% set aciklama = selector:[data-testid=\"description\"]|first|trim %}{% if not aciklama %}{% set aciklama = schema:@Book:description %}{% endif %}{% if not aciklama %}{% set aciklama = description %}{% endif %}# {% if hamYil %}{{baslik}} ({{hamYil}}){% else %}{{baslik}}{% endif %}\n\n{% if yazarStr %}- **Yazar:** {{yazarStr}}\n{% endif %}- {% if schema:@Book:numberOfPages %}**Sayfa:** {{schema:@Book:numberOfPages}} · {% endif %}{% if schema:@Book:publisher.name %}**Yayınevi:** {{schema:@Book:publisher.name}} · {% endif %}**Bağlantı:** {% if grId %}[Goodreads #{{grId}}](https://www.goodreads.com/book/show/{{grId}}){% else %}[Sayfa]({{url|split:\"?\"|first}}){% endif %}\n{% if aciklama %}\n> {{aciklama|slice:0,600|trim}}\n{% endif %}\n## Notlarım\n<!-- Kendi notlarını buraya yazabilirsin; yeniden içe aktarımda bu bölüm korunur. -->\n",
+    "properties": [
+      {
+        "name": "type",
+        "value": "referans",
+        "type": "text",
+        "id": "sblmedyakitapp0"
+      },
+      {
+        "name": "date",
+        "value": "{{date|date:\"YYYY-MM-DD\"}}",
+        "type": "date",
+        "id": "sblmedyakitapp1"
+      },
+      {
+        "name": "tags",
+        "value": "referans, alan/kisisel, kisisel/medya, medya/kitap",
+        "type": "multitext",
+        "id": "sblmedyakitapp2"
+      },
+      {
+        "name": "medya_turu",
+        "value": "kitap",
+        "type": "text",
+        "id": "sblmedyakitapp3"
+      },
+      {
+        "name": "durum",
+        "value": "okunacak",
+        "type": "text",
+        "id": "sblmedyakitapp4"
+      },
+      {
+        "name": "baslik",
+        "value": "{% set baslik = schema:@Book:name %}{% if not baslik %}{% set baslik = selector:[data-testid=\"bookTitle\"]|first|trim %}{% endif %}{% if not baslik %}{% set baslik = title|split:\" by \"|first|split:\" \\\\| \"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{{baslik}}",
+        "type": "text",
+        "id": "sblmedyakitapp5"
+      },
+      {
+        "name": "yazar",
+        "value": "{% set yazarStr = schema:@Book:author[0].name %}{% if not yazarStr %}{% set yazarStr = schema:@Book:author.name %}{% endif %}{% if not yazarStr %}{% set yazarStr = author %}{% endif %}{{yazarStr}}",
+        "type": "text",
+        "id": "sblmedyakitapp6"
+      },
+      {
+        "name": "yil",
+        "value": "{% set hamYil = schema:@Book:datePublished|slice:0,4 %}{% if not hamYil %}{% set pubInfo = selector:[data-testid=\"publicationInfo\"]|first %}{% if pubInfo %}{% set pYil = pubInfo|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if pYil != pubInfo %}{% set hamYil = pYil %}{% endif %}{% endif %}{% endif %}{{hamYil}}",
+        "type": "number",
+        "id": "sblmedyakitapp7"
+      },
+      {
+        "name": "sayfa",
+        "value": "{{schema:@Book:numberOfPages}}",
+        "type": "number",
+        "id": "sblmedyakitapp8"
+      },
+      {
+        "name": "yayinevi",
+        "value": "{% if schema:@Book:publisher.name %}{{schema:@Book:publisher.name}}{% elseif schema:@Book:publisher %}{{schema:@Book:publisher}}{% endif %}",
+        "type": "text",
+        "id": "sblmedyakitapp9"
+      },
+      {
+        "name": "isbn13",
+        "value": "{{schema:@Book:isbn}}",
+        "type": "text",
+        "id": "sblmedyakitapp10"
+      },
+      {
+        "name": "eklenme_tarihi",
+        "value": "{{date|date:\"YYYY-MM-DD\"}}",
+        "type": "date",
+        "id": "sblmedyakitapp11"
+      },
+      {
+        "name": "goodreads_id",
+        "value": "{% if url contains \"goodreads.com/book/show/\" %}{{url|split:\"/book/show/\"|last|split:\"-\"|first|split:\".\"|first|split:\"?\"|first|split:\"#\"|first}}{% endif %}",
+        "type": "text",
+        "id": "sblmedyakitapp12"
+      },
+      {
+        "name": "url",
+        "value": "{% if url contains \"goodreads.com/book/show/\" %}https://www.goodreads.com/book/show/{{url|split:\"/book/show/\"|last|split:\"-\"|first|split:\".\"|first|split:\"?\"|first|split:\"#\"|first}}{% else %}{{url|split:\"?\"|first}}{% endif %}",
+        "type": "text",
+        "id": "sblmedyakitapp13"
+      },
+      {
+        "name": "kaynak",
+        "value": "{% if url contains \"goodreads.com\" %}goodreads{% elseif url contains \"thestorygraph.com\" %}storygraph{% elseif url contains \"1000kitap.com\" %}1000kitap{% else %}web{% endif %}",
+        "type": "text",
+        "id": "sblmedyakitapp14"
+      },
+      {
+        "name": "liste",
+        "value": "to-read",
+        "type": "multitext",
+        "id": "sblmedyakitapp15"
+      }
+    ],
+    "id": "sblmedyakitap"
+  },
+  "template_sblmedyaoyun": {
+    "schemaVersion": "0.1.0",
+    "name": "Medya — Oyun",
+    "behavior": "create",
+    "path": "02-Areas/Kisisel/Medya/Oyunlar",
+    "context": "",
+    "triggers": [
+      "/^https:\\/\\/store\\.steampowered\\.com\\/app\\/\\d+/",
+      "/^https:\\/\\/store\\.epicgames\\.com\\/(?:[^/]+\\/)?p\\//",
+      "schema:@VideoGame"
+    ],
+    "noteNameFormat": "{% set baslik = selector:#appHubAppName|first|trim %}{% if not baslik %}{% set baslik = schema:@VideoGame:name %}{% endif %}{% if not baslik %}{% set baslik = title|replace:\"/^Save \\\\d+% on /\":\"\"|split:\" on Steam\"|first|split:\" \\\\| \"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{% set baslik = baslik|replace:\"™\":\"\"|replace:\"®\":\"\"|trim %}{% set hamYil = \"\" %}{% set steamTarih = selector:.release_date .date|first %}{% if steamTarih %}{% set sYil = steamTarih|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if sYil != steamTarih %}{% set hamYil = sYil %}{% endif %}{% endif %}{% if not hamYil %}{% set hamYil = schema:@VideoGame:datePublished|slice:0,4 %}{% endif %}{% set temizAd = baslik|replace:\":\":\" - \"|safe_name:linux|slice:0,100 %}{% if hamYil %}{{temizAd}} ({{hamYil}}){% else %}{{temizAd}}{% endif %}",
+    "noteContentFormat": "{% set baslik = selector:#appHubAppName|first|trim %}{% if not baslik %}{% set baslik = schema:@VideoGame:name %}{% endif %}{% if not baslik %}{% set baslik = title|replace:\"/^Save \\\\d+% on /\":\"\"|split:\" on Steam\"|first|split:\" \\\\| \"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{% set baslik = baslik|replace:\"™\":\"\"|replace:\"®\":\"\"|trim %}{% set hamYil = \"\" %}{% set steamTarih = selector:.release_date .date|first %}{% if steamTarih %}{% set sYil = steamTarih|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if sYil != steamTarih %}{% set hamYil = sYil %}{% endif %}{% endif %}{% if not hamYil %}{% set hamYil = schema:@VideoGame:datePublished|slice:0,4 %}{% endif %}{% set platformAd = \"PC\" %}{% if url contains \"steampowered.com\" %}{% set platformAd = \"Steam\" %}{% elseif url contains \"epicgames.com\" %}{% set platformAd = \"Epic\" %}{% endif %}{% set turlerStr = selector:a.app_tag|slice:0,5|join:\", \" %}{% if not turlerStr %}{% set turlerStr = schema:@VideoGame:genre|join:\", \" %}{% endif %}{% set gelistiriciStr = selector:#developers_list a|join:\", \" %}{% if not gelistiriciStr %}{% set gelistiriciStr = schema:@VideoGame:author.name %}{% endif %}{% set steamId = \"\" %}{% if url contains \"steampowered.com/app/\" %}{% set steamId = url|split:\"/app/\"|last|split:\"/\"|first|split:\"?\"|first|split:\"#\"|first %}{% endif %}{% set aciklama = selector:.game_description_snippet|first|trim %}{% if not aciklama %}{% set aciklama = schema:@VideoGame:description %}{% endif %}{% if not aciklama %}{% set aciklama = description %}{% endif %}# {% if hamYil %}{{baslik}} ({{hamYil}}){% else %}{{baslik}}{% endif %}\n\n- **Platform:** {{platformAd}} (İstek Listesi)\n{% if turlerStr %}- **Tür:** {{turlerStr}}\n{% endif %}{% if gelistiriciStr %}- **Geliştirici:** {{gelistiriciStr}}\n{% endif %}- **İstek Listesine Eklenme:** {{date|date:\"YYYY-MM-DD\"}} · **Bağlantı:** {% if steamId %}[Steam #{{steamId}}](https://store.steampowered.com/app/{{steamId}}/){% else %}[Mağaza]({{url|split:\"?\"|first}}){% endif %}\n{% if aciklama %}\n> {{aciklama|slice:0,600|trim}}\n{% endif %}\n## Notlarım\n<!-- Kendi notlarını buraya yazabilirsin; yeniden içe aktarımda bu bölüm korunur. -->\n",
+    "properties": [
+      {
+        "name": "type",
+        "value": "referans",
+        "type": "text",
+        "id": "sblmedyaoyunp0"
+      },
+      {
+        "name": "date",
+        "value": "{{date|date:\"YYYY-MM-DD\"}}",
+        "type": "date",
+        "id": "sblmedyaoyunp1"
+      },
+      {
+        "name": "tags",
+        "value": "referans, alan/kisisel, kisisel/medya, medya/oyun",
+        "type": "multitext",
+        "id": "sblmedyaoyunp2"
+      },
+      {
+        "name": "medya_turu",
+        "value": "oyun",
+        "type": "text",
+        "id": "sblmedyaoyunp3"
+      },
+      {
+        "name": "durum",
+        "value": "istek",
+        "type": "text",
+        "id": "sblmedyaoyunp4"
+      },
+      {
+        "name": "baslik",
+        "value": "{% set baslik = selector:#appHubAppName|first|trim %}{% if not baslik %}{% set baslik = schema:@VideoGame:name %}{% endif %}{% if not baslik %}{% set baslik = title|replace:\"/^Save \\\\d+% on /\":\"\"|split:\" on Steam\"|first|split:\" \\\\| \"|first|trim %}{% endif %}{% if not baslik %}{% set baslik = \"Başlıksız\" %}{% endif %}{{baslik|replace:\"™\":\"\"|replace:\"®\":\"\"|trim}}",
+        "type": "text",
+        "id": "sblmedyaoyunp5"
+      },
+      {
+        "name": "yil",
+        "value": "{% set hamYil = \"\" %}{% set steamTarih = selector:.release_date .date|first %}{% if steamTarih %}{% set sYil = steamTarih|replace:\"/^.*?((?:19|20)\\\\d{2}).*$/\":\"$1\" %}{% if sYil != steamTarih %}{% set hamYil = sYil %}{% endif %}{% endif %}{% if not hamYil %}{% set hamYil = schema:@VideoGame:datePublished|slice:0,4 %}{% endif %}{{hamYil}}",
+        "type": "number",
+        "id": "sblmedyaoyunp6"
+      },
+      {
+        "name": "platform",
+        "value": "{% if url contains \"steampowered.com\" %}steam{% elseif url contains \"epicgames.com\" %}epic{% else %}pc{% endif %}",
+        "type": "multitext",
+        "id": "sblmedyaoyunp7"
+      },
+      {
+        "name": "turler",
+        "value": "{% set turlerStr = selector:a.app_tag|slice:0,5|join:\", \" %}{% if turlerStr %}{{turlerStr}}{% elseif schema:@VideoGame:genre %}{{schema:@VideoGame:genre}}{% endif %}",
+        "type": "multitext",
+        "id": "sblmedyaoyunp8"
+      },
+      {
+        "name": "gelistirici",
+        "value": "{% set gelistiriciStr = selector:#developers_list a|join:\", \" %}{% if gelistiriciStr %}{{gelistiriciStr}}{% elseif schema:@VideoGame:author.name %}{{schema:@VideoGame:author.name}}{% endif %}",
+        "type": "multitext",
+        "id": "sblmedyaoyunp9"
+      },
+      {
+        "name": "eklenme_tarihi",
+        "value": "{{date|date:\"YYYY-MM-DD\"}}",
+        "type": "date",
+        "id": "sblmedyaoyunp10"
+      },
+      {
+        "name": "steam_id",
+        "value": "{% if url contains \"steampowered.com/app/\" %}{{url|split:\"/app/\"|last|split:\"/\"|first|split:\"?\"|first|split:\"#\"|first}}{% endif %}",
+        "type": "text",
+        "id": "sblmedyaoyunp11"
+      },
+      {
+        "name": "url",
+        "value": "{% if url contains \"steampowered.com/app/\" %}https://store.steampowered.com/app/{{url|split:\"/app/\"|last|split:\"/\"|first|split:\"?\"|first|split:\"#\"|first}}/{% else %}{{url|split:\"?\"|first}}{% endif %}",
+        "type": "text",
+        "id": "sblmedyaoyunp12"
+      },
+      {
+        "name": "kaynak",
+        "value": "{% if url contains \"steampowered.com\" %}steam-wishlist{% elseif url contains \"epicgames.com\" %}epic{% else %}oyun{% endif %}",
+        "type": "text",
+        "id": "sblmedyaoyunp13"
+      },
+      {
+        "name": "liste",
+        "value": "wishlist",
+        "type": "multitext",
+        "id": "sblmedyaoyunp14"
+      }
+    ],
+    "id": "sblmedyaoyun"
+  },
   "template_sblurun": {
     "schemaVersion": "0.1.0",
     "name": "Ürün",
@@ -1113,7 +1581,7 @@
       "schema:@Product"
     ],
     "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} -- Urun -- {% set clipValue = schema:@Product:name %}{% if not clipValue %}{% set clipValue = title %}{% endif %}{% if not clipValue %}{% set clipValue = \"Başlıksız\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,60}}",
-    "noteContentFormat": "{% if schema:@Product:image.contentUrl %}{{schema:@Product:image.contentUrl|first|image:\"ürün\"}}\n\n{% elseif image %}{{image|image:\"ürün\"}}\n\n{% endif %}## Detaylar\n\n{% if schema:@Product:offers.price %}**Fiyat:** {{schema:@Product:offers.price}}\n\n{% endif %}{% if schema:@Product:offers.priceCurrency %}**Para birimi:** {{schema:@Product:offers.priceCurrency}}\n\n{% endif %}{% if site %}**Mağaza:** {{site}}\n\n{% endif %}{% if schema:@Product:brand.name %}**Marka:** {{schema:@Product:brand.name}}\n\n{% endif %}{% if schema:@Product:offers.availability %}**Durum:** {{schema:@Product:offers.availability}}\n\n{% endif %}{% if schema:@Product:aggregateRating.ratingValue %}**Puan:** {{schema:@Product:aggregateRating.ratingValue}}\n\n{% endif %}{% if schema:@Product:description %}## Açıklama\n\n{{schema:@Product:description|markdown|trim}}\n\n{% endif %}---\n\n## Notlar\n\n",
+    "noteContentFormat": "{% set urunGorsel = schema:@Product:image.contentUrl|first %}{% if not urunGorsel %}{% set urunGorsel = image %}{% endif %}{% if urunGorsel %}{{urunGorsel|image:\"ürün\"}}\n\n{% endif %}## Detaylar\n\n{% set urunFiyat = schema:@Product:offers.price %}{% if not urunFiyat %}{% set urunFiyat = schema:@Product:offers.lowPrice %}{% endif %}{% if not urunFiyat %}{% set urunFiyat = schema:@Product:offers[0].price %}{% endif %}{% set urunKur = schema:@Product:offers.priceCurrency %}{% if not urunKur %}{% set urunKur = schema:@Product:offers[0].priceCurrency %}{% endif %}{% set urunDurum = schema:@Product:offers.availability %}{% if not urunDurum %}{% set urunDurum = schema:@Product:offers[0].availability %}{% endif %}{% if urunFiyat %}**Fiyat:** {{urunFiyat}}\n\n{% endif %}{% if urunKur %}**Para birimi:** {{urunKur}}\n\n{% endif %}{% if site %}**Mağaza:** {{site}}\n\n{% endif %}{% if schema:@Product:brand.name %}**Marka:** {{schema:@Product:brand.name}}\n\n{% endif %}{% if urunDurum %}**Durum:** {{urunDurum|replace:\"https://schema.org/\":\"\"|replace:\"http://schema.org/\":\"\"}}\n\n{% endif %}{% if schema:@Product:aggregateRating.ratingValue %}**Puan:** {{schema:@Product:aggregateRating.ratingValue}}\n\n{% endif %}{% if schema:@Product:description %}## Açıklama\n\n{{schema:@Product:description|markdown|trim}}\n\n{% endif %}---\n\n## Notlar\n\n",
     "properties": [
       {
         "name": "type",
@@ -1159,13 +1627,13 @@
       },
       {
         "name": "price",
-        "value": "{{schema:@Product:offers.price}}",
+        "value": "{% set urunFiyat = schema:@Product:offers.price %}{% if not urunFiyat %}{% set urunFiyat = schema:@Product:offers.lowPrice %}{% endif %}{% if not urunFiyat %}{% set urunFiyat = schema:@Product:offers[0].price %}{% endif %}{{urunFiyat}}",
         "type": "text",
         "id": "sblurunp7"
       },
       {
         "name": "currency",
-        "value": "{{schema:@Product:offers.priceCurrency}}",
+        "value": "{% set urunKur = schema:@Product:offers.priceCurrency %}{% if not urunKur %}{% set urunKur = schema:@Product:offers[0].priceCurrency %}{% endif %}{{urunKur}}",
         "type": "text",
         "id": "sblurunp8"
       },
@@ -1189,13 +1657,13 @@
       },
       {
         "name": "availability",
-        "value": "{{schema:@Product:offers.availability|replace:\"https://schema.org/\":\"\"}}",
+        "value": "{% set urunDurum = schema:@Product:offers.availability %}{% if not urunDurum %}{% set urunDurum = schema:@Product:offers[0].availability %}{% endif %}{{urunDurum|replace:\"https://schema.org/\":\"\"|replace:\"http://schema.org/\":\"\"}}",
         "type": "text",
         "id": "sblurunp12"
       },
       {
         "name": "image",
-        "value": "{{schema:@Product:image.contentUrl|first}}",
+        "value": "{% set urunGorsel = schema:@Product:image.contentUrl|first %}{% if not urunGorsel %}{% set urunGorsel = image %}{% endif %}{{urunGorsel}}",
         "type": "text",
         "id": "sblurunp13"
       }
@@ -1214,7 +1682,7 @@
       "schema:@BlogPosting"
     ],
     "noteNameFormat": "{% set clipValue = published %}{% if not clipValue %}{% set clipValue = date %}{% endif %}{{clipValue|date:\"YYYY-MM-DD\"}} -- Makale -- {% set clipValue = title %}{% if not clipValue %}{% set clipValue = \"Başlıksız\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,60}}",
-    "noteContentFormat": "{{content}}\n\n---\n\n## Notlar\n\n",
+    "noteContentFormat": "{% if selection %}{{selection}}{% else %}{{content}}{% endif %}\n\n---\n\n## Notlar\n\n",
     "properties": [
       {
         "name": "type",
@@ -1284,5 +1752,72 @@
       }
     ],
     "id": "sblmakale"
+  },
+  "template_sblicerikilham": {
+    "schemaVersion": "0.1.0",
+    "name": "Alıntı / İçerik Fikri",
+    "behavior": "create",
+    "path": "00 Inbox",
+    "context": "",
+    "triggers": [],
+    "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} -- Ilham -- {% set clipValue = title %}{% if not clipValue %}{% set clipValue = \"Başlıksız\" %}{% endif %}{{clipValue|safe_name:linux|slice:0,60}}",
+    "noteContentFormat": "{% if selection %}{{selection|blockquote}}{% elseif description %}> {{description|trim}}{% else %}Sayfada alıntılanacak metni seçip yeniden klipleyin.{% endif %}\n\nKaynak: {{url}}\n\n## İçerik Açısı\n\n- **Hook / ana fikir:**\n- **Format (Blog / Shorts / X):**\n- **İlgili seri:**\n\n## Notlar\n\n",
+    "properties": [
+      {
+        "name": "type",
+        "value": "referans",
+        "type": "text",
+        "id": "sblicerikilhamp0"
+      },
+      {
+        "name": "date",
+        "value": "{{date|date:\"YYYY-MM-DD\"}}",
+        "type": "date",
+        "id": "sblicerikilhamp1"
+      },
+      {
+        "name": "created",
+        "value": "{{date|date:\"YYYY-MM-DD\"}}",
+        "type": "date",
+        "id": "sblicerikilhamp2"
+      },
+      {
+        "name": "tags",
+        "value": "kaynak, alan/blog, blog/feed",
+        "type": "multitext",
+        "id": "sblicerikilhamp3"
+      },
+      {
+        "name": "source",
+        "value": "{{url}}",
+        "type": "text",
+        "id": "sblicerikilhamp4"
+      },
+      {
+        "name": "source_type",
+        "value": "icerik-ilham",
+        "type": "text",
+        "id": "sblicerikilhamp5"
+      },
+      {
+        "name": "title",
+        "value": "{% set clipValue = title %}{% if not clipValue %}{% set clipValue = \"Başlıksız\" %}{% endif %}{{clipValue}}",
+        "type": "text",
+        "id": "sblicerikilhamp6"
+      },
+      {
+        "name": "author",
+        "value": "{{author}}",
+        "type": "multitext",
+        "id": "sblicerikilhamp7"
+      },
+      {
+        "name": "site",
+        "value": "{{site}}",
+        "type": "text",
+        "id": "sblicerikilhamp8"
+      }
+    ],
+    "id": "sblicerikilham"
   }
 }

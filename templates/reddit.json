@@ -18,7 +18,7 @@
     {"name": "source_type", "value": "reddit", "type": "text"},
     {"name": "title", "value": "{% set clipValue = selector:shreddit-post?post-title|trim %}{% if not clipValue %}{% set clipValue = title %}{% endif %}{% if not clipValue %}{% set clipValue = \"Başlıksız\" %}{% endif %}{{clipValue}}", "type": "text"},
     {"name": "subreddit", "value": "{{selector:shreddit-post?subreddit-prefixed-name}}", "type": "text"},
-    {"name": "author", "value": "u/{{selector:shreddit-post?author}}", "type": "multitext"},
+    {"name": "author", "value": "{% set clipAuthor = selector:shreddit-post?author %}{% if clipAuthor %}u/{{clipAuthor}}{% endif %}", "type": "multitext"},
     {"name": "score", "value": "{{selector:shreddit-post?score}}", "type": "text"}
   ]
 }
